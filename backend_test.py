@@ -4,8 +4,8 @@ import json
 import time
 from datetime import datetime
 
-class LearnPalAPITester:
-    def __init__(self, base_url="https://learnpal-2.preview.emergentagent.com"):
+class learnPALAPITester:
+    def __init__(self, base_url="https://learnPAL-2.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
