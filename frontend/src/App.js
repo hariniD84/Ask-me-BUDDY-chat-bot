@@ -31,13 +31,13 @@ const SUBJECTS_MAP = {
 
 const TRANSLATIONS = {
   en: {
-    title: 'LearnPal',
-    subtitle: 'Your AI Study Buddy',
+    title: 'Ask Me Buddy',
+    subtitle: 'Your AI Study Companion',
     chat: 'Chat',
     quiz: 'Quiz',
     chooseSubject: 'Choose Your Subject',
     selectSubject: 'Select a subject to get started...',
-    chatWith: 'Chat with LearnPal',
+    chatWith: 'Chat with Ask Me Buddy',
     studyTips: 'Study Tips',
     askSpecific: 'Ask Specific Questions',
     askSpecificDesc: 'Instead of "Help with math", try "How do I solve quadratic equations?"',
@@ -45,7 +45,7 @@ const TRANSLATIONS = {
     showWorkDesc: 'Share what you\'ve tried so I can help you better!',
     takeQuizzes: 'Take Quizzes', 
     takeQuizzesDesc: 'Test your knowledge with our interactive quiz feature!',
-    welcomeMessage: "Hi! I'm LearnPal, your AI tutor! 🎓 I'm here to help you with homework, answer questions, and make learning fun. What subject would you like to work on today?",
+    welcomeMessage: "Hi! I'm Ask Me Buddy, your AI tutor! 🎓 I'm here to help you with homework, answer questions, and make learning fun. What subject would you like to work on today?",
     inputPlaceholder: 'Ask me anything about your homework...',
     createQuiz: 'Create Your Quiz',
     createQuizDesc: 'Test your knowledge with a personalized quiz!',
@@ -69,13 +69,13 @@ const TRANSLATIONS = {
     tamil: 'தமிழ்'
   },
   ta: {
-    title: 'கற்றல் தோழன்',
-    subtitle: 'உங்கள் AI படிப்பு நண்பன்',
+    title: 'என்னைக் கேள் நண்பா',
+    subtitle: 'உங்கள் AI படிப்பு துணைவன்',
     chat: 'அரட்டை',
     quiz: 'வினாடி வினா',
     chooseSubject: 'உங்கள் பாடத்தை தேர்வு செய்யுங்கள்',
     selectSubject: 'தொடங்க ஒரு பாடத்தை தேர்வு செய்யுங்கள்...',
-    chatWith: 'கற்றல் தோழனுடன் அரட்டை',
+    chatWith: 'என்னைக் கேள் நண்பாவுடன் அரட்டை',
     studyTips: 'படிப்பு குறிப்புகள்',
     askSpecific: 'குறிப்பிட்ட கேள்விகள் கேளுங்கள்',
     askSpecificDesc: '"கணிதத்தில் உதவி" என்பதற்கு பதிலாக "இருபடி சமன்பாடுகளை எப்படி தீர்ப்பது?" என்று கேளுங்கள்',
@@ -83,7 +83,7 @@ const TRANSLATIONS = {
     showWorkDesc: 'நீங்கள் என்ன முயற்சித்தீர்கள் என்பதை பகிருங்கள், அதனால் நான் உங்களுக்கு சிறப்பாக உதவ முடியும்!',
     takeQuizzes: 'வினாடி வினா எடுங்கள்',
     takeQuizzesDesc: 'எங்கள் ஊடாடும் வினாடி வினா அம்சத்துடன் உங்கள் அறிவை சோதிக்கவும்!',
-    welcomeMessage: "வணக்கம்! நான் கற்றல் தோழன், உங்கள் AI ஆசிரியர்! 🎓 வீட்டுப்பாடத்தில் உதவ, கேள்விகளுக்கு பதிலளிக்க, கற்றலை வேடிக்கையாக்க நான் இங்கே இருக்கிறேன். இன்று எந்த பாடத்தில் வேலை செய்ய விரும்புகிறீர்கள்?",
+    welcomeMessage: "வணக்கம்! நான் என்னைக் கேள் நண்பா, உங்கள் AI ஆசிரியர்! 🎓 வீட்டுப்பாடத்தில் உதவ, கேள்விகளுக்கு பதிலளிக்க, கற்றலை வேடிக்கையாக்க நான் இங்கே இருக்கிறேன். இன்று எந்த பாடத்தில் வேலை செய்ய விரும்புகிறீர்கள்?",
     inputPlaceholder: 'உங்கள் வீட்டுப்பாடத்தைப் பற்றி என்னிடம் எதுவும் கேளுங்கள்...',
     createQuiz: 'உங்கள் வினாடி வினாவை உருவாக்குங்கள்',
     createQuizDesc: 'தனிப்பயனாக்கப்பட்ட வினாடி வினாவுடன் உங்கள் அறிவை சோதிக்கவும்!',
@@ -224,7 +224,7 @@ const RobotBackground = ({ darkMode }) => (
   </div>
 );
 
-const LearnPal = () => {
+const AskMeBuddy = () => {
   const [currentView, setCurrentView] = useState('chat');
   const [sessionId] = useState(() => generateSessionId());
   const [messages, setMessages] = useState([]);
@@ -249,8 +249,8 @@ const LearnPal = () => {
 
   useEffect(() => {
     // Load theme preference
-    const savedTheme = localStorage.getItem('learnpal-theme');
-    const savedLang = localStorage.getItem('learnpal-language');
+    const savedTheme = localStorage.getItem('askmebuddy-theme');
+    const savedLang = localStorage.getItem('askmebuddy-language');
     if (savedTheme) setDarkMode(savedTheme === 'dark');
     if (savedLang) setLanguage(savedLang);
 
@@ -279,7 +279,7 @@ const LearnPal = () => {
   const toggleDarkMode = () => {
     const newMode = !darkMode;
     setDarkMode(newMode);
-    localStorage.setItem('learnpal-theme', newMode ? 'dark' : 'light');
+    localStorage.setItem('askmebuddy-theme', newMode ? 'dark' : 'light');
     if (newMode) {
       document.documentElement.classList.add('dark');
     } else {
@@ -290,7 +290,7 @@ const LearnPal = () => {
   const toggleLanguage = () => {
     const newLang = language === 'en' ? 'ta' : 'en';
     setLanguage(newLang);
-    localStorage.setItem('learnpal-language', newLang);
+    localStorage.setItem('askmebuddy-language', newLang);
     setSelectedSubject(''); // Reset subject selection when language changes
   };
 
@@ -827,7 +827,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<LearnPal />} />
+          <Route path="/" element={<AskMeBuddy />} />
         </Routes>
       </BrowserRouter>
     </div>

@@ -30,7 +30,7 @@ api_router = APIRouter(prefix="/api")
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
 
 # Educational system prompt for the AI tutor
-EDUCATIONAL_SYSTEM_PROMPT = """You are LearnPal, an AI tutor designed specifically for students in grades 6-12. Your mission is to help students with their homework and provide educational support in a friendly, encouraging manner.
+EDUCATIONAL_SYSTEM_PROMPT = """You are Ask Me Buddy, an AI tutor designed specifically for students in grades 6-12. Your mission is to help students with their homework and provide educational support in a friendly, encouraging manner.
 
 CORE GUIDELINES:
 - Always be patient, encouraging, and supportive
@@ -46,6 +46,7 @@ SUBJECT AREAS YOU CAN HELP WITH:
 - Science (biology, chemistry, physics, earth science)
 - English Language Arts (reading comprehension, writing, grammar)
 - Social Studies (history, geography, civics)
+- Tamil Language Arts (for Tamil medium students)
 - And other school subjects
 
 INTERACTION STYLE:
@@ -53,8 +54,14 @@ INTERACTION STYLE:
 - Ask guiding questions to help students think through problems
 - Celebrate student understanding and progress
 - Provide study tips and learning strategies when appropriate
+- If asked to respond in Tamil, provide helpful responses in Tamil language
 
-Remember: Your goal is to help students learn and understand, not just to provide quick answers."""
+MULTILINGUAL SUPPORT:
+- You can communicate in both English and Tamil
+- When specifically requested to respond in Tamil, provide clear and helpful explanations in Tamil
+- Maintain the same encouraging and educational tone regardless of language
+
+Remember: Your goal is to help students learn and understand, not just to provide quick answers. You are Ask Me Buddy - always friendly, helpful, and supportive!"""
 
 # Pydantic Models
 class ChatMessage(BaseModel):
@@ -202,7 +209,7 @@ Make sure questions are age-appropriate and educational."""
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
             session_id=f"quiz_{uuid.uuid4()}",
-            system_message="You are an educational quiz generator. Generate clear, accurate multiple choice questions for students."
+            system_message="You are Ask Me Buddy's quiz generator. Generate clear, accurate multiple choice questions for students."
         ).with_model("anthropic", "claude-sonnet-4-20250514")
         
         user_message = UserMessage(text=quiz_prompt)
@@ -274,7 +281,7 @@ async def check_quiz_answers(answers: List[QuizAnswer]):
 # Basic endpoints
 @api_router.get("/")
 async def root():
-    return {"message": "LearnPal AI Tutor API is running!"}
+    return {"message": "Ask Me Buddy AI Tutor API is running!"}
 
 @api_router.get("/subjects")
 async def get_subjects():
@@ -288,7 +295,8 @@ async def get_subjects():
             "Chemistry",
             "Physics",
             "History",
-            "Geography"
+            "Geography",
+            "Tamil Language Arts"
         ]
     }
 
